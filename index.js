@@ -1,5 +1,5 @@
 /* ==========================================================================
-   1. CINEMATIC PRELOADER ENGINE
+1. CINEMATIC PRELOADER ENGINE
    ========================================================================== */
 window.addEventListener('load', () => {
     const preloader = document.getElementById('preloader');
@@ -11,11 +11,11 @@ window.addEventListener('load', () => {
 });
 
 /* ==========================================================================
-   2. HORIZONTAL CAROUSEL NAVIGATION ENGINE
+2. HORIZONTAL CAROUSEL NAVIGATION ENGINE
    ========================================================================== */
 const carousel = document.querySelector('.carousel-container');
-const navTriggers = document.querySelectorAll('[data-section]');
 const headerNavButtons = document.querySelectorAll('.nav-links .nav-btn');
+const sectionOrder = ['home', 'shopping', 'testimonials', 'about'];
 
 const sectionMap = {
     'home': 0,
@@ -24,29 +24,106 @@ const sectionMap = {
     'about': 3
 };
 
+let currentSlideIndex = 0;
+
 function navigateToSection(sectionName) {
-    const sectionIndex = sectionName in sectionMap ? sectionMap[sectionName] : 0;
-    const translateValue = -sectionIndex * 100;
+    const targetName = sectionName in sectionMap ? sectionName : 'home';
+    const sectionIndex = sectionMap[targetName];
+    currentSlideIndex = sectionIndex;
 
     if (carousel) {
-        carousel.style.transform = `translateX(${translateValue}%)`;
+        carousel.style.transform = `translateX(-${sectionIndex * 100}%)`;
+        const targetSectionEl = carousel.querySelector(`[data-section="${targetName}"]`);
+        if (targetSectionEl) {
+            targetSectionEl.scrollTop = 0;
+        }
     }
 
     headerNavButtons.forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-section') === sectionName);
+        const isActive = btn.getAttribute('data-section') === targetName;
+        btn.classList.toggle('active', isActive);
+        if (isActive && window.innerWidth <= 680) {
+            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
     });
 }
 
-navTriggers.forEach(trigger => {
-    trigger.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetSection = trigger.getAttribute('data-section');
-        navigateToSection(targetSection);
-    });
+/* Event Delegation for All Section Triggers (Including Hero Buttons) */
+document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-section]');
+    if (!trigger) return;
+
+    // Ignore clicking the outer <main data-section="home"> background itself
+    if (trigger.matches('main[data-section]')) return;
+
+    const targetSection = trigger.getAttribute('data-section');
+    if (!targetSection) return;
+
+    e.preventDefault();
+    navigateToSection(targetSection);
+    closeMobileDropdown();
 });
 
+/* Mobile Dropdown Toggle Support */
+const dropdownWrap = document.querySelector('.drop-dwn');
+const dropdownToggleBtn = document.querySelector('.hv-btn');
+const dropdownMenu = document.querySelector('.hv-opt');
+
+function closeMobileDropdown() {
+    if (dropdownMenu) {
+        dropdownMenu.style.display = '';
+    }
+}
+
+if (dropdownToggleBtn && dropdownMenu) {
+    dropdownToggleBtn.addEventListener('click', (e) => {
+        if (window.innerWidth <= 900) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = dropdownMenu.style.display === 'block';
+            dropdownMenu.style.display = isOpen ? 'none' : 'block';
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (dropdownWrap && !dropdownWrap.contains(e.target)) {
+            closeMobileDropdown();
+        }
+    });
+}
+
+/* Mobile Touch Swipe Between Carousel Sections */
+let touchStartX = 0;
+let touchStartY = 0;
+
+if (carousel) {
+    carousel.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    carousel.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const isCartOpen = cartDrawer && cartDrawer.classList.contains('open');
+        const isModalOpen = modalBackdrop && modalBackdrop.classList.contains('active');
+        if (isCartOpen || isModalOpen) return;
+
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(deltaX) > 70 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+            if (deltaX < 0 && currentSlideIndex < sectionOrder.length - 1) {
+                navigateToSection(sectionOrder[currentSlideIndex + 1]);
+            } else if (deltaX > 0 && currentSlideIndex > 0) {
+                navigateToSection(sectionOrder[currentSlideIndex - 1]);
+            }
+        }
+    }, { passive: true });
+}
+
 /* ==========================================================================
-   3. CINEMATIC BACKGROUND VIDEO TRIMMING ENGINE
+3. CINEMATIC BACKGROUND VIDEO TRIMMING ENGINE
    ========================================================================== */
 const video = document.getElementById('carVideo');
 
@@ -67,7 +144,7 @@ if (video) {
 }
 
 /* ==========================================================================
-   4. SHOWROOM BRAND FILTER & LIVE SEARCH CONTROLLER
+4. SHOWROOM BRAND FILTER & LIVE SEARCH CONTROLLER
    ========================================================================== */
 const carCards = document.querySelectorAll('.car-item');
 const filterPills = document.querySelectorAll('.pill');
@@ -105,6 +182,7 @@ dropdownBrandLinks.forEach(link => {
         e.preventDefault();
         const selectedBrand = link.getAttribute('data-brand');
         navigateToSection('shopping');
+        closeMobileDropdown();
         if (searchInput) searchInput.value = '';
         filterShowroom(selectedBrand, '');
         showToast(`Filtered showroom by: ${selectedBrand === 'all' ? 'All Brands' : selectedBrand}`);
@@ -118,7 +196,7 @@ if (searchInput) {
 }
 
 /* ==========================================================================
-   5. INTERACTIVE SHOPPING CART ("PRIVATE GARAGE") SYSTEM
+5. INTERACTIVE SHOPPING CART ("PRIVATE GARAGE") SYSTEM
    ========================================================================== */
 let cart = [];
 
@@ -138,18 +216,18 @@ function formatCurrency(amount) {
 }
 
 function openCart() {
-    cartDrawer.classList.add('open');
-    cartBackdrop.classList.add('active');
+    if (cartDrawer) cartDrawer.classList.add('open');
+    if (cartBackdrop) cartBackdrop.classList.add('active');
 }
 
 function closeCart() {
-    cartDrawer.classList.remove('open');
-    cartBackdrop.classList.remove('active');
+    if (cartDrawer) cartDrawer.classList.remove('open');
+    if (cartBackdrop) cartBackdrop.classList.remove('active');
 }
 
-openCartBtn.addEventListener('click', openCart);
-closeCartBtn.addEventListener('click', closeCart);
-cartBackdrop.addEventListener('click', closeCart);
+if (openCartBtn) openCartBtn.addEventListener('click', openCart);
+if (closeCartBtn) closeCartBtn.addEventListener('click', closeCart);
+if (cartBackdrop) cartBackdrop.addEventListener('click', closeCart);
 
 function addToCart(name, price, img) {
     const existingItem = cart.find(item => item.name === name);
@@ -177,21 +255,25 @@ function removeFromCart(index) {
     showToast(`${removedName} removed from garage.`);
 }
 
-clearCartBtn.addEventListener('click', () => {
-    if (cart.length === 0) return;
-    cart = [];
-    updateCartUI();
-    showToast('Private Garage cleared.');
-});
+if (clearCartBtn) {
+    clearCartBtn.addEventListener('click', () => {
+        if (cart.length === 0) return;
+        cart = [];
+        updateCartUI();
+        showToast('Private Garage cleared.');
+    });
+}
 
 function updateCartUI() {
     const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
     const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
-    cartCountEl.textContent = totalQty;
-    summaryQtyEl.textContent = totalQty;
-    cartTotalEl.textContent = formatCurrency(totalAmount);
-    checkoutBtn.disabled = cart.length === 0;
+    if (cartCountEl) cartCountEl.textContent = totalQty;
+    if (summaryQtyEl) summaryQtyEl.textContent = totalQty;
+    if (cartTotalEl) cartTotalEl.textContent = formatCurrency(totalAmount);
+    if (checkoutBtn) checkoutBtn.disabled = cart.length === 0;
+
+    if (!cartItemsContainer) return;
 
     if (cart.length === 0) {
         cartItemsContainer.innerHTML = `
@@ -211,12 +293,12 @@ function updateCartUI() {
                 <h4>${item.name}</h4>
                 <span class="item-unit-price">${formatCurrency(item.price)}</span>
                 <div class="qty-controls">
-                    <button class="qty-btn" onclick="changeQuantity(${index}, -1)">-</button>
+                    <button type="button" class="qty-btn" onclick="changeQuantity(${index}, -1)">-</button>
                     <span>${item.qty}</span>
-                    <button class="qty-btn" onclick="changeQuantity(${index}, 1)">+</button>
+                    <button type="button" class="qty-btn" onclick="changeQuantity(${index}, 1)">+</button>
                 </div>
             </div>
-            <button class="remove-item-btn" onclick="removeFromCart(${index})" title="Remove">
+            <button type="button" class="remove-item-btn" onclick="removeFromCart(${index})" title="Remove">
                 <i class="fas fa-trash-alt"></i>
             </button>
         </div>
@@ -227,6 +309,7 @@ function updateCartUI() {
 document.querySelectorAll('.add-cart').forEach(btn => {
     btn.addEventListener('click', (e) => {
         const card = e.target.closest('.car-item');
+        if (!card) return;
         const name = card.getAttribute('data-name');
         const price = Number(card.getAttribute('data-price'));
         const img = card.getAttribute('data-img');
@@ -235,30 +318,33 @@ document.querySelectorAll('.add-cart').forEach(btn => {
 });
 
 /* ==========================================================================
-   6. VEHICLE QUICK-VIEW SPECS & CHECKOUT MODAL
+6. VEHICLE QUICK-VIEW SPECS & CHECKOUT MODAL
    ========================================================================== */
 const modalBackdrop = document.getElementById('modalBackdrop');
 const modalBody = document.getElementById('modalBody');
 const modalCloseBtn = document.getElementById('modalCloseBtn');
 
 function openModal(htmlContent) {
-    modalBody.innerHTML = htmlContent;
-    modalBackdrop.classList.add('active');
+    if (modalBody) modalBody.innerHTML = htmlContent;
+    if (modalBackdrop) modalBackdrop.classList.add('active');
 }
 
 function closeModal() {
-    modalBackdrop.classList.remove('active');
+    if (modalBackdrop) modalBackdrop.classList.remove('active');
 }
 
-modalCloseBtn.addEventListener('click', closeModal);
-modalBackdrop.addEventListener('click', (e) => {
-    if (e.target === modalBackdrop) closeModal();
-});
+if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+if (modalBackdrop) {
+    modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+    });
+}
 
 // Quick-View Specifications Button on each car card
 document.querySelectorAll('.quick-view-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
         const card = e.target.closest('.car-item');
+        if (!card) return;
         const name = card.getAttribute('data-name');
         const brand = card.getAttribute('data-brand');
         const price = Number(card.getAttribute('data-price'));
@@ -280,7 +366,7 @@ document.querySelectorAll('.quick-view-btn').forEach(btn => {
             <p style="color:#bbb; font-size:0.9rem; line-height:1.5; margin-bottom:20px;">
                 Includes DOV 150-Point Master Technician Certification, full factory provenance dossier, and enclosed global transport.
             </p>
-            <button class="checkout-btn" onclick="addToCart('${name}', ${price}, '${img}'); closeModal(); openCart();">
+            <button type="button" class="checkout-btn" onclick="addToCart('${name}', ${price}, '${img}'); closeModal(); openCart();">
                 <i class="fas fa-plus"></i> Reserve in Private Garage
             </button>
         `);
@@ -288,52 +374,55 @@ document.querySelectorAll('.quick-view-btn').forEach(btn => {
 });
 
 // Private Acquisition Checkout Flow
-checkoutBtn.addEventListener('click', () => {
-    closeCart();
-    const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+        closeCart();
+        const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
-    openModal(`
-        <span class="section-tag">EXECUTIVE ACQUISITION DESK</span>
-        <h2>Complete Vehicle Reservation</h2>
-        <p style="color:#aaa; font-size:0.9rem; margin-top:4px;">
-            Total Allocation: <strong style="color:#61adad;">${formatCurrency(totalAmount)}</strong>
-        </p>
-        <form class="checkout-form" id="acquisitionForm">
-            <input type="text" placeholder="Full Legal Name / Corporate Entity" required>
-            <input type="email" placeholder="Private Email Address" required>
-            <input type="tel" placeholder="Direct Phone / WhatsApp Number" required>
-            <select required>
-                <option value="">Select Acquisition Method</option>
-                <option value="wire">International Bank Wire / Escrow</option>
-                <option value="finance">DOV Bespoke Capital Financing</option>
-                <option value="crypto">Institutional Digital Asset Settlement</option>
-            </select>
-            <button type="submit" class="checkout-btn">Confirm Acquisition Request</button>
-        </form>
-    `);
-
-    document.getElementById('acquisitionForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        cart = [];
-        updateCartUI();
         openModal(`
-            <div style="text-align:center; padding: 20px 10px;">
-                <i class="fas fa-check-circle" style="font-size:3.5rem; color:#61adad; margin-bottom:16px;"></i>
-                <h2>Dossier Dispatched</h2>
-                <p style="color:#ccc; margin:12px 0 22px; line-height:1.6;">
-                    Thank you. Your senior DOV Acquisition Advisor has received your allocation request and will contact you within 2 hours with wire instructions and delivery scheduling.
-                </p>
-                <button class="checkout-btn" onclick="closeModal()">Return to Showroom</button>
-            </div>
+            <span class="section-tag">EXECUTIVE ACQUISITION DESK</span>
+            <h2>Complete Vehicle Reservation</h2>
+            <p style="color:#aaa; font-size:0.9rem; margin-top:4px;">
+                Total Allocation: <strong style="color:#61adad;">${formatCurrency(totalAmount)}</strong>
+            </p>
+            <form class="checkout-form" id="acquisitionForm">
+                <input type="text" placeholder="Full Legal Name / Corporate Entity" required>
+                <input type="email" placeholder="Private Email Address" required>
+                <input type="tel" placeholder="Direct Phone / WhatsApp Number" required>
+                <select required>
+                    <option value="">Select Acquisition Method</option>
+                    <option value="wire">International Bank Wire / Escrow</option>
+                    <option value="finance">DOV Bespoke Capital Financing</option>
+                    <option value="crypto">Institutional Digital Asset Settlement</option>
+                </select>
+                <button type="submit" class="checkout-btn">Confirm Acquisition Request</button>
+            </form>
         `);
+
+        document.getElementById('acquisitionForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            cart = [];
+            updateCartUI();
+            openModal(`
+                <div style="text-align:center; padding: 20px 10px;">
+                    <i class="fas fa-check-circle" style="font-size:3.5rem; color:#61adad; margin-bottom:16px;"></i>
+                    <h2>Dossier Dispatched</h2>
+                    <p style="color:#ccc; margin:12px 0 22px; line-height:1.6;">
+                        Thank you. Your senior DOV Acquisition Advisor has received your allocation request and will contact you within 2 hours with wire instructions and delivery scheduling.
+                    </p>
+                    <button type="button" class="checkout-btn" onclick="closeModal()">Return to Showroom</button>
+                </div>
+            `);
+        });
     });
-});
+}
 
 /* ==========================================================================
-   7. TOAST NOTIFICATION HELPER
+7. TOAST NOTIFICATION HELPER
    ========================================================================== */
 function showToast(message) {
     const container = document.getElementById('toastContainer');
+    if (!container) return;
     const toast = document.createElement('div');
     toast.className = 'toast';
     toast.innerHTML = `<i class="fas fa-check-circle" style="color:#61adad;"></i> <span>${message}</span>`;

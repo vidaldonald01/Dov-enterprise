@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>DOV Car Enterprise | Bespoke Luxury & Hypercar Dealership</title>
     <link rel="stylesheet" href="style.css">
     <script src="index.js" defer></script>
@@ -24,7 +24,7 @@
 
     <!-- Global Floating Header -->
     <header>
-        <nav>
+        <nav aria-label="Primary Navigation">
             <div class="brand-identity" data-section="home">
                 <img class="nav-logo" src="car-images/logo.jpg" alt="DOV Navbar Logo">
                 <span class="brand-title">DOV <span>ENTERPRISE</span></span>
@@ -34,7 +34,7 @@
                 <li><a href="#" class="nav-btn active" data-section="home">Home</a></li>
 
                 <li class="drop-dwn">
-                    <a href="#" class="hv-btn">Car Brands <i class="fas fa-chevron-down"></i></a>
+                    <a href="#" class="hv-btn" aria-expanded="false">Car Brands <i class="fas fa-chevron-down"></i></a>
                     <div class="hv-opt">
                         <a href="#" class="car-hv" data-brand="all">All Brands</a>
                         <a href="#" class="car-hv" data-brand="Bugatti">Bugatti</a>
@@ -55,7 +55,7 @@
             </ul>
 
             <!-- Interactive Cart Trigger -->
-            <button class="cart-trigger" id="openCartBtn" aria-label="Open Acquisition Cart">
+            <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open Acquisition Cart">
                 <i class="fas fa-shopping-bag"></i>
                 <span class="cart-label">Garage</span>
                 <span class="cart-badge" id="cartCount">0</span>
@@ -65,13 +65,13 @@
 
     <!-- Slide-Out Luxury Acquisition Cart Drawer -->
     <div class="cart-backdrop" id="cartBackdrop"></div>
-    <aside class="cart-drawer" id="cartDrawer">
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Private Garage">
         <div class="cart-header">
             <div>
                 <h3><i class="fas fa-key"></i> Private Garage</h3>
                 <p>Selected Vehicles for Acquisition</p>
             </div>
-            <button class="close-cart" id="closeCartBtn"><i class="fas fa-times"></i></button>
+            <button type="button" class="close-cart" id="closeCartBtn" aria-label="Close Garage"><i class="fas fa-times"></i></button>
         </div>
 
         <div class="cart-items-container" id="cartItemsContainer">
@@ -96,17 +96,17 @@
                 <span>Estimated Total:</span>
                 <strong id="cartTotal">$0</strong>
             </div>
-            <button class="checkout-btn" id="checkoutBtn" disabled>
+            <button type="button" class="checkout-btn" id="checkoutBtn" disabled>
                 Proceed to Private Acquisition <i class="fas fa-arrow-right"></i>
             </button>
-            <button class="clear-cart-btn" id="clearCartBtn">Clear Garage</button>
+            <button type="button" class="clear-cart-btn" id="clearCartBtn">Clear Garage</button>
         </div>
     </aside>
 
     <!-- Vehicle Quick-View & Checkout Modal -->
     <div class="modal-backdrop" id="modalBackdrop">
-        <div class="custom-modal" id="customModal">
-            <button class="modal-close" id="modalCloseBtn"><i class="fas fa-times"></i></button>
+        <div class="custom-modal" id="customModal" role="dialog" aria-modal="true">
+            <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close Modal"><i class="fas fa-times"></i></button>
             <div id="modalBody"></div>
         </div>
     </div>
@@ -129,8 +129,8 @@
                 <p class="hero-desc">Curated engineering masterpieces, certified provenance, and bespoke global
                     delivery.</p>
                 <div class="hero-actions">
-                    <a href="#" class="btn-discover nav-btn" data-section="shopping">Explore Showroom</a>
-                    <a href="#" class="btn-secondary nav-btn" data-section="about">Our Standards</a>
+                    <a href="#shopping-section" class="btn-discover nav-btn" data-section="shopping">Explore Showroom</a>
+                    <a href="#about-section" class="btn-secondary nav-btn" data-section="about">Our Standards</a>
                 </div>
             </div>
         </main>
@@ -151,12 +151,12 @@
                                 placeholder="Search model or brand (e.g., Ferrari, Bugatti)...">
                         </div>
                         <div class="filter-pills" id="filterPills">
-                            <button class="pill active" data-filter="all">All (14)</button>
-                            <button class="pill" data-filter="Lamborghini">Lamborghini</button>
-                            <button class="pill" data-filter="Ferrari">Ferrari</button>
-                            <button class="pill" data-filter="Bugatti">Bugatti</button>
-                            <button class="pill" data-filter="Porsche">Porsche</button>
-                            <button class="pill" data-filter="Dodge">Dodge / RAM</button>
+                            <button type="button" class="pill active" data-filter="all">All (14)</button>
+                            <button type="button" class="pill" data-filter="Lamborghini">Lamborghini</button>
+                            <button type="button" class="pill" data-filter="Ferrari">Ferrari</button>
+                            <button type="button" class="pill" data-filter="Bugatti">Bugatti</button>
+                            <button type="button" class="pill" data-filter="Porsche">Porsche</button>
+                            <button type="button" class="pill" data-filter="Dodge">Dodge / RAM</button>
                         </div>
                     </div>
                 </div>
@@ -168,7 +168,7 @@
                         <div class="car-img-wrap">
                             <span class="badge-tag">FEATURED</span>
                             <img src="car-images/a.jpg" alt="Lamborghini X2+">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -181,7 +181,7 @@
                             </div>
                             <p class="car-price">$320,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="Ferrari" data-name="Ferrari F8" data-price="295000"
@@ -189,7 +189,7 @@
                         <div class="car-img-wrap">
                             <span class="badge-tag">CERTIFIED</span>
                             <img src="car-images/s.jpg" alt="Ferrari F8">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -202,14 +202,14 @@
                             </div>
                             <p class="car-price">$295,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="Porsche" data-name="Porsche 911 GT3" data-price="180000"
                         data-img="car-images/w.jpg" data-hp="502 HP" data-zero="3.2s" data-engine="4.0L Flat-6">
                         <div class="car-img-wrap">
                             <img src="car-images/w.jpg" alt="Porsche 911 GT3">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -222,7 +222,7 @@
                             </div>
                             <p class="car-price">$180,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="BMW" data-name="BMW M8" data-price="145000"
@@ -230,7 +230,7 @@
                         data-engine="4.4L Twin-Turbo V8">
                         <div class="car-img-wrap">
                             <img src="car-images/ss.jpeg" alt="BMW M8" id="ad">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -243,14 +243,14 @@
                             </div>
                             <p class="car-price">$145,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="Chevrolet" data-name="Chevrolet G20" data-price="160000"
                         data-img="car-images/1.jpeg" data-hp="495 HP" data-zero="3.5s" data-engine="6.2L V8">
                         <div class="car-img-wrap">
                             <img src="car-images/1.jpeg" alt="Chevrolet G20">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -263,7 +263,7 @@
                             </div>
                             <p class="car-price">$160,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="Dodge" data-name="Dodge Ram M80" data-price="200000"
@@ -271,7 +271,7 @@
                         data-engine="6.2L Supercharged V8">
                         <div class="car-img-wrap">
                             <img src="car-images/100.jpeg" alt="Dodge Ram M80">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -284,7 +284,7 @@
                             </div>
                             <p class="car-price">$200,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="Hyundai" data-name="Hyundai A408" data-price="350000"
@@ -292,7 +292,7 @@
                         <div class="car-img-wrap">
                             <span class="badge-tag">CONCEPT</span>
                             <img src="car-images/defv.jpeg" alt="Hyundai A408">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -305,14 +305,14 @@
                             </div>
                             <p class="car-price">$350,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="Maserati" data-name="Maserati 2024" data-price="300000"
                         data-img="car-images/4.jpeg" data-hp="621 HP" data-zero="2.9s" data-engine="3.0L Nettuno V6">
                         <div class="car-img-wrap">
                             <img src="car-images/4.jpeg" alt="Maserati 2024">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -325,7 +325,7 @@
                             </div>
                             <p class="car-price">$300,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="Ford" data-name="Ford Horizon" data-price="700000"
@@ -333,7 +333,7 @@
                         <div class="car-img-wrap">
                             <span class="badge-tag">LIMITED</span>
                             <img src="car-images/45.jpeg" alt="Ford horizon">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -346,7 +346,7 @@
                             </div>
                             <p class="car-price">$700,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="Bugatti" data-name="Bugatti Sky1" data-price="1400000"
@@ -355,7 +355,7 @@
                         <div class="car-img-wrap">
                             <span class="badge-tag">HYPERCAR</span>
                             <img src="car-images/jejhe.jpeg" alt="Bugatti Sky1">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -368,7 +368,7 @@
                             </div>
                             <p class="car-price">$1,400,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="Lamborghini" data-name="Lamborghini A12" data-price="2500000"
@@ -376,7 +376,7 @@
                         <div class="car-img-wrap">
                             <span class="badge-tag">ULTRA-RARE</span>
                             <img src="car-images/3.jpeg" alt="Lamborghini A12">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -389,7 +389,7 @@
                             </div>
                             <p class="car-price">$2,500,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="Dodge" data-name="Dodge Ram Lion" data-price="3400000"
@@ -397,7 +397,7 @@
                         <div class="car-img-wrap">
                             <span class="badge-tag">BESPOKE</span>
                             <img src="car-images/54.jpeg" alt="Dodge Ram Lion">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -410,7 +410,7 @@
                             </div>
                             <p class="car-price">$3,400,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="Peugeot" data-name="Peugeot M800" data-price="5000000"
@@ -419,7 +419,7 @@
                         <div class="car-img-wrap">
                             <span class="badge-tag">ONE-OFF</span>
                             <img src="car-images/hdk.jpeg" alt="Peugeot M800">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -432,7 +432,7 @@
                             </div>
                             <p class="car-price">$5,000,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                     <article class="car-item" data-brand="Dodge" data-name="Dodge Ram Acute" data-price="2000000"
@@ -440,7 +440,7 @@
                         data-engine="6.2L Supercharged V8">
                         <div class="car-img-wrap">
                             <img src="car-images/2.jpeg" alt="Dodge Ram acute">
-                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                            <button type="button" class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
                                 Specs</button>
                         </div>
                         <div class="car-details">
@@ -453,7 +453,7 @@
                             </div>
                             <p class="car-price">$2,000,000</p>
                         </div>
-                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                        <button type="button" class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
                     </article>
 
                 </div>
