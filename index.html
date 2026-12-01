@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOV Car Enterprise | Bespoke Luxury & Hypercar Dealership</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="car-images/logo.jpg">
+</head>
+
+<body>
+    <!-- Cinematic Preloader -->
+    <div id="preloader">
+        <div class="loader-wrapper">
+            <img class="loader-logo" src="car-images/main-logo.png" alt="DOV Logo">
+            <div class="loader-bar"><span></span></div>
+        </div>
+    </div>
+
+    <!-- Global Floating Header -->
+    <header>
+        <nav>
+            <div class="brand-identity" data-section="home">
+                <img class="nav-logo" src="car-images/logo.jpg" alt="DOV Navbar Logo">
+                <span class="brand-title">DOV <span>ENTERPRISE</span></span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#" class="nav-btn active" data-section="home">Home</a></li>
+
+                <li class="drop-dwn">
+                    <a href="#" class="hv-btn">Car Brands <i class="fas fa-chevron-down"></i></a>
+                    <div class="hv-opt">
+                        <a href="#" class="car-hv" data-brand="all">All Brands</a>
+                        <a href="#" class="car-hv" data-brand="Bugatti">Bugatti</a>
+                        <a href="#" class="car-hv" data-brand="Lamborghini">Lamborghini</a>
+                        <a href="#" class="car-hv" data-brand="Ferrari">Ferrari</a>
+                        <a href="#" class="car-hv" data-brand="Porsche">Porsche</a>
+                        <a href="#" class="car-hv" data-brand="BMW">BMW</a>
+                        <a href="#" class="car-hv" data-brand="Maserati">Maserati</a>
+                        <a href="#" class="car-hv" data-brand="Dodge">Dodge / RAM</a>
+                        <a href="#" class="car-hv" data-brand="Chevrolet">Chevrolet</a>
+                        <a href="#" class="car-hv" data-brand="Ford">Ford</a>
+                    </div>
+                </li>
+
+                <li><a href="#" class="nav-btn" data-section="shopping">Showroom</a></li>
+                <li><a href="#" class="nav-btn" data-section="testimonials">Testimonials</a></li>
+                <li><a href="#" class="nav-btn" data-section="about">About Us</a></li>
+            </ul>
+
+            <!-- Interactive Cart Trigger -->
+            <button class="cart-trigger" id="openCartBtn" aria-label="Open Acquisition Cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-label">Garage</span>
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Slide-Out Luxury Acquisition Cart Drawer -->
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <div>
+                <h3><i class="fas fa-key"></i> Private Garage</h3>
+                <p>Selected Vehicles for Acquisition</p>
+            </div>
+            <button class="close-cart" id="closeCartBtn"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="cart-items-container" id="cartItemsContainer">
+            <!-- Populated dynamically via JS -->
+            <div class="empty-cart-msg">
+                <i class="fas fa-car-side"></i>
+                <p>Your private garage is currently empty.</p>
+                <span>Explore our showroom to reserve your next vehicle.</span>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-summary-row">
+                <span>Selected Vehicles:</span>
+                <strong id="summaryQty">0</strong>
+            </div>
+            <div class="cart-summary-row">
+                <span>White-Glove Concierge Delivery:</span>
+                <strong class="free-tag">COMPLIMENTARY</strong>
+            </div>
+            <div class="cart-total-row">
+                <span>Estimated Total:</span>
+                <strong id="cartTotal">$0</strong>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" disabled>
+                Proceed to Private Acquisition <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="clear-cart-btn" id="clearCartBtn">Clear Garage</button>
+        </div>
+    </aside>
+
+    <!-- Vehicle Quick-View & Checkout Modal -->
+    <div class="modal-backdrop" id="modalBackdrop">
+        <div class="custom-modal" id="customModal">
+            <button class="modal-close" id="modalCloseBtn"><i class="fas fa-times"></i></button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Horizontal Carousel Viewport -->
+    <div class="carousel-container">
+
+        <!-- SECTION 1: HERO -->
+        <main class="hero" id="home-section" data-section="home">
+            <video id="carVideo" class="video-bg" autoplay muted playsinline loop>
+                <source src="videos/Download (33).mp4" type="video/mp4">
+            </video>
+            <div class="overlay"></div>
+            <div class="hero-content">
+                <span class="hero-subtitle">GLOBAL LUXURY & HYPERCAR CONCIERGE</span>
+                <h1>Experience Pure Luxury</h1>
+                <p class="hero-desc">Curated engineering masterpieces, certified provenance, and bespoke global
+                    delivery.</p>
+                <div class="hero-actions">
+                    <a href="#" class="btn-discover nav-btn" data-section="shopping">Explore Showroom</a>
+                    <a href="#" class="btn-secondary nav-btn" data-section="about">Our Standards</a>
+                </div>
+            </div>
+        </main>
+
+        <!-- SECTION 2: SHOWROOM -->
+        <section class="shopping-section" id="shopping-section" data-section="shopping">
+            <div class="showroom-content">
+                <div class="showroom-header">
+                    <span class="section-tag">CURATED INVENTORY</span>
+                    <h2>Private Showroom</h2>
+                    <p>Select a vehicle to inspect full mechanical specifications or reserve it in your garage.</p>
+
+                    <!-- Search & Brand Filter Bar -->
+                    <div class="filter-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="carSearchInput"
+                                placeholder="Search model or brand (e.g., Ferrari, Bugatti)...">
+                        </div>
+                        <div class="filter-pills" id="filterPills">
+                            <button class="pill active" data-filter="all">All (14)</button>
+                            <button class="pill" data-filter="Lamborghini">Lamborghini</button>
+                            <button class="pill" data-filter="Ferrari">Ferrari</button>
+                            <button class="pill" data-filter="Bugatti">Bugatti</button>
+                            <button class="pill" data-filter="Porsche">Porsche</button>
+                            <button class="pill" data-filter="Dodge">Dodge / RAM</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showroom-list" id="showroomList">
+
+                    <article class="car-item" data-brand="Lamborghini" data-name="Lamborghini X2+" data-price="320000"
+                        data-img="car-images/a.jpg" data-hp="780 HP" data-zero="2.8s" data-engine="6.5L V12">
+                        <div class="car-img-wrap">
+                            <span class="badge-tag">FEATURED</span>
+                            <img src="car-images/a.jpg" alt="Lamborghini X2+">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Lamborghini</span>
+                            <h4 class="car-name">Lamborghini X2+</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 780 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 2.8s</span>
+                                <span><i class="fas fa-cog"></i> V12</span>
+                            </div>
+                            <p class="car-price">$320,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="Ferrari" data-name="Ferrari F8" data-price="295000"
+                        data-img="car-images/s.jpg" data-hp="710 HP" data-zero="2.9s" data-engine="3.9L Twin-Turbo V8">
+                        <div class="car-img-wrap">
+                            <span class="badge-tag">CERTIFIED</span>
+                            <img src="car-images/s.jpg" alt="Ferrari F8">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Ferrari</span>
+                            <h4 class="car-name">Ferrari F8</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 710 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 2.9s</span>
+                                <span><i class="fas fa-cog"></i> V8</span>
+                            </div>
+                            <p class="car-price">$295,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="Porsche" data-name="Porsche 911 GT3" data-price="180000"
+                        data-img="car-images/w.jpg" data-hp="502 HP" data-zero="3.2s" data-engine="4.0L Flat-6">
+                        <div class="car-img-wrap">
+                            <img src="car-images/w.jpg" alt="Porsche 911 GT3">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Porsche</span>
+                            <h4 class="car-name">Porsche 911 GT3</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 502 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 3.2s</span>
+                                <span><i class="fas fa-cog"></i> Flat-6</span>
+                            </div>
+                            <p class="car-price">$180,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="BMW" data-name="BMW M8" data-price="145000"
+                        data-img="car-images/ss.jpeg" data-hp="617 HP" data-zero="3.0s"
+                        data-engine="4.4L Twin-Turbo V8">
+                        <div class="car-img-wrap">
+                            <img src="car-images/ss.jpeg" alt="BMW M8" id="ad">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">BMW</span>
+                            <h4 class="car-name">BMW M8</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 617 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 3.0s</span>
+                                <span><i class="fas fa-cog"></i> V8 AWD</span>
+                            </div>
+                            <p class="car-price">$145,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="Chevrolet" data-name="Chevrolet G20" data-price="160000"
+                        data-img="car-images/1.jpeg" data-hp="495 HP" data-zero="3.5s" data-engine="6.2L V8">
+                        <div class="car-img-wrap">
+                            <img src="car-images/1.jpeg" alt="Chevrolet G20">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Chevrolet</span>
+                            <h4 class="car-name">Chevrolet G20</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 495 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 3.5s</span>
+                                <span><i class="fas fa-cog"></i> V8</span>
+                            </div>
+                            <p class="car-price">$160,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="Dodge" data-name="Dodge Ram M80" data-price="200000"
+                        data-img="car-images/100.jpeg" data-hp="702 HP" data-zero="4.5s"
+                        data-engine="6.2L Supercharged V8">
+                        <div class="car-img-wrap">
+                            <img src="car-images/100.jpeg" alt="Dodge Ram M80">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Dodge / RAM</span>
+                            <h4 class="car-name">Dodge Ram M80</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 702 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 4.5s</span>
+                                <span><i class="fas fa-cog"></i> 4x4</span>
+                            </div>
+                            <p class="car-price">$200,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="Hyundai" data-name="Hyundai A408" data-price="350000"
+                        data-img="car-images/defv.jpeg" data-hp="641 HP" data-zero="3.3s" data-engine="Dual-Motor EV">
+                        <div class="car-img-wrap">
+                            <span class="badge-tag">CONCEPT</span>
+                            <img src="car-images/defv.jpeg" alt="Hyundai A408">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Hyundai N</span>
+                            <h4 class="car-name">Hyundai A408</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 641 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 3.3s</span>
+                                <span><i class="fas fa-bolt"></i> AWD</span>
+                            </div>
+                            <p class="car-price">$350,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="Maserati" data-name="Maserati 2024" data-price="300000"
+                        data-img="car-images/4.jpeg" data-hp="621 HP" data-zero="2.9s" data-engine="3.0L Nettuno V6">
+                        <div class="car-img-wrap">
+                            <img src="car-images/4.jpeg" alt="Maserati 2024">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Maserati</span>
+                            <h4 class="car-name">Maserati 2024</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 621 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 2.9s</span>
+                                <span><i class="fas fa-cog"></i> V6</span>
+                            </div>
+                            <p class="car-price">$300,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="Ford" data-name="Ford Horizon" data-price="700000"
+                        data-img="car-images/45.jpeg" data-hp="660 HP" data-zero="3.0s" data-engine="3.5L EcoBoost V6">
+                        <div class="car-img-wrap">
+                            <span class="badge-tag">LIMITED</span>
+                            <img src="car-images/45.jpeg" alt="Ford horizon">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Ford Performance</span>
+                            <h4 class="car-name">Ford Horizon</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 660 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 3.0s</span>
+                                <span><i class="fas fa-cog"></i> V6</span>
+                            </div>
+                            <p class="car-price">$700,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="Bugatti" data-name="Bugatti Sky1" data-price="1400000"
+                        data-img="car-images/jejhe.jpeg" data-hp="1,500 HP" data-zero="2.4s"
+                        data-engine="8.0L Quad-Turbo W16">
+                        <div class="car-img-wrap">
+                            <span class="badge-tag">HYPERCAR</span>
+                            <img src="car-images/jejhe.jpeg" alt="Bugatti Sky1">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Bugatti</span>
+                            <h4 class="car-name">Bugatti Sky1</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 1,500 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 2.4s</span>
+                                <span><i class="fas fa-cog"></i> W16</span>
+                            </div>
+                            <p class="car-price">$1,400,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="Lamborghini" data-name="Lamborghini A12" data-price="2500000"
+                        data-img="car-images/3.jpeg" data-hp="1,001 HP" data-zero="2.5s" data-engine="6.5L Hybrid V12">
+                        <div class="car-img-wrap">
+                            <span class="badge-tag">ULTRA-RARE</span>
+                            <img src="car-images/3.jpeg" alt="Lamborghini A12">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Lamborghini</span>
+                            <h4 class="car-name">Lamborghini A12</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 1,001 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 2.5s</span>
+                                <span><i class="fas fa-cog"></i> Hybrid V12</span>
+                            </div>
+                            <p class="car-price">$2,500,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="Dodge" data-name="Dodge Ram Lion" data-price="3400000"
+                        data-img="car-images/54.jpeg" data-hp="1,025 HP" data-zero="3.6s" data-engine="6.2L HEMI V8">
+                        <div class="car-img-wrap">
+                            <span class="badge-tag">BESPOKE</span>
+                            <img src="car-images/54.jpeg" alt="Dodge Ram Lion">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Dodge / RAM</span>
+                            <h4 class="car-name">Dodge Ram Lion</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 1,025 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 3.6s</span>
+                                <span><i class="fas fa-cog"></i> V8</span>
+                            </div>
+                            <p class="car-price">$3,400,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="Peugeot" data-name="Peugeot M800" data-price="5000000"
+                        data-img="car-images/hdk.jpeg" data-hp="940 HP" data-zero="2.6s"
+                        data-engine="2.6L Twin-Turbo Hybrid">
+                        <div class="car-img-wrap">
+                            <span class="badge-tag">ONE-OFF</span>
+                            <img src="car-images/hdk.jpeg" alt="Peugeot M800">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Peugeot Sport</span>
+                            <h4 class="car-name">Peugeot M800</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 940 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 2.6s</span>
+                                <span><i class="fas fa-cog"></i> Hybrid</span>
+                            </div>
+                            <p class="car-price">$5,000,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                    <article class="car-item" data-brand="Dodge" data-name="Dodge Ram Acute" data-price="2000000"
+                        data-img="car-images/2.jpeg" data-hp="850 HP" data-zero="3.9s"
+                        data-engine="6.2L Supercharged V8">
+                        <div class="car-img-wrap">
+                            <img src="car-images/2.jpeg" alt="Dodge Ram acute">
+                            <button class="quick-view-btn" title="View Specifications"><i class="fas fa-eye"></i>
+                                Specs</button>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-brand-label">Dodge / RAM</span>
+                            <h4 class="car-name">Dodge Ram Acute</h4>
+                            <div class="car-specs-mini">
+                                <span><i class="fas fa-tachometer-alt"></i> 850 HP</span>
+                                <span><i class="fas fa-stopwatch"></i> 3.9s</span>
+                                <span><i class="fas fa-cog"></i> V8</span>
+                            </div>
+                            <p class="car-price">$2,000,000</p>
+                        </div>
+                        <button class="add-cart"><i class="fas fa-plus"></i> Add to Garage</button>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: TESTIMONIALS -->
+        <section class="testi-section" id="testimonials" data-section="testimonials">
+            <div class="testi-wrapper">
+                <div class="section-header-center">
+                    <span class="section-tag">CLIENT ENDORSEMENTS</span>
+                    <h2>Voices of Distinction</h2>
+                    <p>Trusted by international collectors, motorsport veterans, and executive leaders.</p>
+                </div>
+
+                <div class="testi-content">
+                    <div class="testimonial-grid">
+                        <div class="client-header">
+                            <img src="car-images/bruce.jpg" alt="Alexander V.">
+                            <div>
+                                <h2>Alexander V. <span class="verified-badge"><i class="fas fa-check-circle"></i>
+                                        Verified Buyer</span></h2>
+                                <span class="client-role">Luxury Car Collector • Monaco</span>
+                            </div>
+                        </div>
+                        <p>"The bespoke acquisitions service here is second to none. Sourcing my Ferrari F8 was a
+                            completely transparent and seamless experience. For elite collectors who demand perfection
+                            and zero compromises, this is the premier destination."</p>
+                        <div class="ratings">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-grid">
+                        <div class="client-header">
+                            <img src="car-images/barry.jpg" alt="Marcus K.">
+                            <div>
+                                <h2>Marcus K. <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified
+                                        Buyer</span></h2>
+                                <span class="client-role">Motorsport Enthusiast • Zurich</span>
+                            </div>
+                        </div>
+                        <p>"It is rare to find a team that speaks the language of high-performance engineering. My
+                            Porsche 911 GT3 arrived in absolute showroom condition. Their rigorous mechanical standards
+                            and structural verification processes are flawless."</p>
+                        <div class="ratings">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-grid">
+                        <div class="client-header">
+                            <img src="car-images/boy1.jpg" alt="David L.">
+                            <div>
+                                <h2>David L. <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified
+                                        Buyer</span></h2>
+                                <span class="client-role">Executive Tech Founder • London</span>
+                            </div>
+                        </div>
+                        <p>"I required a cutting-edge platform for my corporate commutes without sacrificing track-ready
+                            power. DOV delivered an exceptional setup. Their technical insights and advisory made me
+                            highly confident in my asset."</p>
+                        <div class="ratings">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-grid">
+                        <div class="client-header">
+                            <img src="car-images/boy2.jpg" alt="Elena R.">
+                            <div>
+                                <h2>Elena R. <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified
+                                        Buyer</span></h2>
+                                <span class="client-role">Enterprise Director • Dubai</span>
+                            </div>
+                        </div>
+                        <p>"The breadth of their luxury inventory is magnificent. We acquired a magnificent premium
+                            utility vehicle alongside a purebred hypercar in a single afternoon. They have mastered the
+                            art of high-end automotive matchmaking."</p>
+                        <div class="ratings">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-grid">
+                        <div class="client-header">
+                            <img src="car-images/bruce.jpg" alt="Chief Tunde A.">
+                            <div>
+                                <h2>Chief Tunde A. <span class="verified-badge"><i class="fas fa-check-circle"></i>
+                                        Verified Buyer</span></h2>
+                                <span class="client-role">Aviation & Energy Executive • Lagos</span>
+                            </div>
+                        </div>
+                        <p>"DOV Car Enterprise handled air-freight logistics, customs clearance, and enclosed
+                            door-to-door delivery without a single delay. My Lamborghini A12 arrived wrapped and
+                            inspected down to the last millimeter."</p>
+                        <div class="ratings">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-grid">
+                        <div class="client-header">
+                            <img src="car-images/barry.jpg" alt="Julian M.">
+                            <div>
+                                <h2>Julian M. <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified
+                                        Buyer</span></h2>
+                                <span class="client-role">Private Equity Partner • Geneva</span>
+                            </div>
+                        </div>
+                        <p>"From custom financing structures to multi-point telemetry diagnostics, DOV operates more
+                            like a Swiss private bank than a traditional dealership. I will never source an exotic
+                            vehicle anywhere else."</p>
+                        <div class="ratings">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ABOUT US -->
+        <section class="about-section" id="about-section" data-section="about">
+            <div class="about-content">
+                <span class="section-tag">HERITAGE & EXCELLENCE</span>
+                <h2>Welcome to DOV Car Enterprise</h2>
+                <p class="tagline">Redefining the Luxury Automotive Paradigm</p>
+
+                <!-- Key Metrics Strip -->
+                <div class="stats-bar">
+                    <div class="stat-box">
+                        <h3>$480M+</h3>
+                        <span>Inventory Delivered</span>
+                    </div>
+                    <div class="stat-box">
+                        <h3>150-Pt</h3>
+                        <span>Diagnostic Protocol</span>
+                    </div>
+                    <div class="stat-box">
+                        <h3>38+</h3>
+                        <span>Countries Served</span>
+                    </div>
+                    <div class="stat-box">
+                        <h3>100%</h3>
+                        <span>Provenance Guarantee</span>
+                    </div>
+                </div>
+
+                <h3>Our Visionary Mission</h3>
+                <p>At DOV Car Enterprise, we transform automotive acquisition from a transactional process into an
+                    extraordinary luxury lifestyle experience. Whether sourcing an ultra-efficient daily commuter, an
+                    elite family SUV, an industrial-grade work truck, or a multi-million dollar hypercar, we orchestrate
+                    the international market to put the pinnacle of world engineering directly at your fingertips.</p>
+
+                <h3>The DOV Distinction</h3>
+                <ul class="distinction-grid">
+                    <li class="content1">
+                        <i class="fas fa-globe"></i>
+                        <div>
+                            <strong>Elite Global Portfolio</strong>
+                            <p>From high-performance hybrid sedans to the rare flagships of Maranello and Molsheim, our
+                                catalog encompasses the world's most coveted manufacturers.</p>
+                        </div>
+                    </li>
+                    <li class="content1">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <strong>Master-Class Inspection Protocol</strong>
+                            <p>Every vehicle undergoes an exhaustive 150-point structural, paint-depth, and mechanical
+                                diagnostics evaluation certified by master technicians.</p>
+                        </div>
+                    </li>
+                    <li class="content1">
+                        <i class="fas fa-concierge-bell"></i>
+                        <div>
+                            <strong>Bespoke Executive Client Care</strong>
+                            <p>Our specialized automotive advisors provide dedicated, end-to-end guidance to deliver a
+                                fluid, white-glove global onboarding process.</p>
+                        </div>
+                    </li>
+                    <li class="content1">
+                        <i class="fas fa-landmark"></i>
+                        <div>
+                            <strong>Sophisticated Capital Solutions</strong>
+                            <p>We offer customized financial engineering structures, competitive asset valuation, and
+                                flexible escrow arrangements tailored to optimize your capital.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <footer class="main-footer">
+                <div class="footer-content">
+                    <p>&copy; 2026 DOV Car Enterprise. All Rights Reserved. Luxury, Performance, and Utility Engineered.
+                    </p>
+                </div>
+            </footer>
+        </section>
+
+    </div>
+</body>
+
+</html>
